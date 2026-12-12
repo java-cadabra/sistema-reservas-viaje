@@ -69,3 +69,8 @@
 .panel-proyecto .pp-chuleta > summary { cursor: pointer; font-weight: 700; font-size: 1.05em; padding: .2em 0; }
 .panel-proyecto .pp-chuleta .pp-item code { white-space: nowrap; }
 .panel-proyecto .pp-tarjeta-pie .pp-item { border-top: none; padding: .12em 0; }
+
+/* Cómo arrancar: comandos a todo el ancho; Camunda y microservicios, dos columnas al 50 % */
+.panel-proyecto .pp-chuleta-comandos { margin: .5em 0 .7em; }
+.panel-proyecto .pp-dos-columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .7em; }
+@media (max-width: 600px) { .panel-proyecto .pp-dos-columnas { grid-template-columns: minmax(0, 1fr); } }
