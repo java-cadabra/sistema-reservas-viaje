@@ -39,8 +39,8 @@
     }
   },
   "plan": {
-    "id": "374fa011fb7a",
-    "aceptado": "2026-12-12T16:38:27.434Z",
+    "id": "d487850e4703",
+    "aceptado": "2026-12-12T21:19:36.323Z",
     "respuestas": {
       "nivel": "tecnico",
       "tipo": "orquestador-procesos",
@@ -62,7 +62,8 @@
       "camunda",
       "git",
       "tareas",
-      "lombok"
+      "lombok",
+      "archunit"
     ],
     "skills": [
       "brain",
@@ -81,7 +82,8 @@
       "git",
       "release",
       "tareas",
-      "lombok-forja"
+      "lombok-forja",
+      "archunit-forja"
     ],
     "agentes": [
       "especificador",
@@ -214,6 +216,18 @@
     ".claude/skills/lombok-forja/references/logging.md": "20cb5a7e94d2511d4fce37317079a8d140a8607cb2493588b797640e3e281dc5",
     ".claude/skills/lombok-forja/references/lombok-config.md": "c860b93c0e68747e1c8d7ee69aa4a2b90fff9c59cd85f998ddb01356e4623b21",
     ".claude/skills/lombok-forja/references/spring-jpa-jackson.md": "99a25dce473c6956363488d3d1d1ec576e27fdf751f3a6ed2ec998e0fdd24c83",
+    ".claude/skills/archunit-forja/LICENSE": "50837752c9476fe6558e7fce2fed47a4a341ec4b1e1d573f3f1447510de53a20",
+    ".claude/skills/archunit-forja/NOTICE.md": "5b99064c7245fc9ee430fc78930ed1fba6f401400a1010b5c7eef71cdcff421b",
+    ".claude/skills/archunit-forja/SKILL.md": "6fde3e38d79f383e8bd0990754e3d03820b1e51dba02b26472842d40db80e2b9",
+    ".claude/skills/archunit-forja/references/architectures-slices-modules.md": "0e4d8f752cc9fdc2c34b1f88334ab43ae18a54bef42cb0b1b9857f7fac2829e7",
+    ".claude/skills/archunit-forja/references/archunit-properties.md": "9a83a0fe59dd425a155c39e955dd8cb4b2135305a2c4ae1b9429399ab822ea73",
+    ".claude/skills/archunit-forja/references/freezing-rules.md": "5106a8f7812019639bb07924d46b4c3671fcc76743a851434c6632f59125b47a",
+    ".claude/skills/archunit-forja/references/general-rules-and-plantuml.md": "93cb9468dccd3e14681e646ef8f8379c3a46f6006a0b2d3f5d02785008596eaf",
+    ".claude/skills/archunit-forja/references/importing-and-missing-classes.md": "282766c16b828ac436e60b551669c8108e2b4015cc39c240d422c470b685627e",
+    ".claude/skills/archunit-forja/references/installation-and-junit.md": "a638042c642e31b75b7ccccb7fbaf744f0b8e11534f671f5b2fe9199a5f44a24",
+    ".claude/skills/archunit-forja/references/lang-api-and-rule-text.md": "567d3047b1cdb691bed7b0b9691944d2066e6cc99c59555b09d6b7b548b82d94",
+    ".claude/skills/archunit-forja/references/metrics.md": "09056a092f1b64740d10790449366b6cc8f6a00d566e50ffc04e6e664ed1d375",
+    ".claude/skills/archunit-forja/references/package-identifiers.md": "1279d59cc1b7773f813e6d462f4f81bf4e1e90259a9d1c566b114a02ecf76b7b",
     ".claude/agents/especificador.md": "0ea0606dd4b974d3d0e976a0fee9955091822f10369648620ab694de5a9a073d",
     ".claude/agents/desarrollador.md": "a4bf93f8f78d5f4aa23490a40a463f75632ce55b242b8ccc27b1405c9d94e454",
     ".claude/agents/revisor-correccion.md": "8f39a974b4a4668bb27ea20d40e592ba13c33483f94aca3d6852d3cff3e0f507",
