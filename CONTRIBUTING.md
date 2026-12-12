@@ -83,29 +83,14 @@ git remote add upstream https://github.com/original-usuario/sistema-reservas-via
 
 ### 2. Crea una Rama
 
-Usa nombres descriptivos para tus ramas:
+Cada rama nace de una issue y sale de `develop` (la rama por defecto). Su nombre sigue el formato `{issue}-{tipo}-{slug}`:
 
 ```bash
-# Para nuevas features
-git checkout -b feature/nombre-descriptivo
-
-# Para bug fixes
-git checkout -b fix/descripcion-bug
-
-# Para documentación
-git checkout -b docs/tema-documentacion
-
-# Para refactoring
-git checkout -b refactor/area-refactorizada
+git switch develop && git pull
+git switch -c 42-feat-actualizar-email-cliente
 ```
 
-**Convención de nombres:**
-- `feature/` - Nuevas características
-- `fix/` - Corrección de bugs
-- `docs/` - Cambios en documentación
-- `refactor/` - Refactorización de código
-- `test/` - Añadir o modificar tests
-- `chore/` - Tareas de mantenimiento
+**Tipos:** `feat` (nuevas características), `fix` (corrección de bugs), `docs` (documentación), `refactor`, `test` y `chore` (mantenimiento), los mismos que en los mensajes de commit.
 
 ### 3. Realiza tus Cambios
 
@@ -397,7 +382,7 @@ BREAKING CHANGE: El campo 'id' ahora es 'reservaId'"
 
 ### Antes de Crear el PR
 
-- ✅ Actualiza tu rama con `main` o la rama feature correspondiente
+- ✅ Actualiza tu rama con `develop`
 - ✅ Todos los tests pasan
 - ✅ El código compila sin warnings
 - ✅ Has ejecutado `mvn clean install`
@@ -536,29 +521,14 @@ Contexto adicional, screenshots, mockups, etc.
 ### Estrategia de Branching
 
 ```
-main (v1.0.0)
-├── feature/vaadin-ui (v2.0.0)
-│   └── feature/vaadin-dashboard
-│   └── fix/vaadin-bug
-├── feature/observability (v3.0.0)
-└── feature/security (v4.0.0)
+main      ← rama estable: solo recibe merges desde develop
+└── develop   ← rama base y por defecto del repositorio
+    ├── 42-feat-actualizar-email-cliente
+    └── 43-fix-validacion-fechas
 ```
 
-### Para Contribuir a una Versión Específica
-
-```bash
-# Para v1.0.0 (main)
-git checkout main
-git checkout -b fix/mi-bug-fix
-
-# Para v2.0.0 (vaadin-ui)
-git checkout feature/vaadin-ui
-git checkout -b feat/mi-feature-vaadin
-
-# Para v3.0.0 (observability)
-git checkout feature/observability
-git checkout -b feat/mi-feature-metrics
-```
+- Las ramas salen de `develop` y los PR van a `develop`. Como `develop` es la rama por defecto, «Closes #N» en el PR cierra la issue al fusionar.
+- `main` avanza con un PR de `develop` a `main` cuando lo acumulado está listo.
 
 ---
 
