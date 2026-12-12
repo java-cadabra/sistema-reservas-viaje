@@ -39,8 +39,8 @@
     }
   },
   "plan": {
-    "id": "a6e49228cc01",
-    "aceptado": "2026-11-28T09:47:04.146Z",
+    "id": "374fa011fb7a",
+    "aceptado": "2026-12-12T16:38:27.434Z",
     "respuestas": {
       "nivel": "tecnico",
       "tipo": "orquestador-procesos",
@@ -81,7 +81,7 @@
       "git",
       "release",
       "tareas",
-      "lombok-1"
+      "lombok-forja"
     ],
     "agentes": [
       "especificador",
@@ -111,6 +111,16 @@
       "vaadin": {
         "dependencias": [
           "com.vaadin"
+        ]
+      },
+      "likec4": {
+        "archivos": [
+          "likec4.config.json",
+          ".likec4.config.json",
+          ".likec4rc",
+          "likec4.config.ts",
+          "likec4.config.js",
+          "likec4.config.mjs"
         ]
       }
     },
@@ -191,19 +201,19 @@
     ".claude/skills/tareas/references/github.md": "c722227a952e6b499b190931d1a0a8da5b9f4ec6f1cb7626ce0db5f7e1a4dc2e",
     ".claude/skills/tareas/references/gitlab.md": "01616f567f898667bc4edef826299226092bbac6ad3556c90e9519c451bdec9f",
     ".claude/skills/tareas/references/jira.md": "c0e613268fa6c4f8c6a5c204eb3a8256e991da2040845f93fe515e83ef8abc63",
-    ".claude/skills/lombok-1/LICENSE": "50837752c9476fe6558e7fce2fed47a4a341ec4b1e1d573f3f1447510de53a20",
-    ".claude/skills/lombok-1/NOTICE.md": "88cb205f0d5c9a0d5df28f3a9f88b124d2f5f91a44d28742a5b13d6380da27aa",
-    ".claude/skills/lombok-1/SKILL.md": "d1218bd01d004349fce28173b84be901cab56790c0c40bc98e92c129b5a6ac42",
-    ".claude/skills/lombok-1/references/build-setup.md": "01e4536d9f789bf0b18af38680a11616038653d0814fe7bc3585d81d4f2ca963",
-    ".claude/skills/lombok-1/references/builders.md": "1702f39e246890ea68e475e6519efc27fd1cd478fd4358df8cbc058e059051ab",
-    ".claude/skills/lombok-1/references/constructors-and-nulls.md": "8185249a90a29fb1e5c1f43a9ad7b35742fcfed75697b04fb6aecc59af379ff0",
-    ".claude/skills/lombok-1/references/data-classes.md": "cf11a6748bad326251d12f165ae2ff7d6d70e27d83d29b429bbe6e31247017d3",
-    ".claude/skills/lombok-1/references/equality-and-tostring.md": "f71bfb1c3f42d1592752a4ba90fd3a1828647fb338119f1c1dc82354fe63af24",
-    ".claude/skills/lombok-1/references/exceptions-resources-concurrency.md": "c24e935052c55a0d1f8762068c4744732167a1a874f444a9c608120eb08fcfa9",
-    ".claude/skills/lombok-1/references/experimental-and-misc.md": "bb4e7d697a2349c442e4bb838c6b4526045dbfe8c1c6a47e30da990f8b2ed470",
-    ".claude/skills/lombok-1/references/logging.md": "20cb5a7e94d2511d4fce37317079a8d140a8607cb2493588b797640e3e281dc5",
-    ".claude/skills/lombok-1/references/lombok-config.md": "c860b93c0e68747e1c8d7ee69aa4a2b90fff9c59cd85f998ddb01356e4623b21",
-    ".claude/skills/lombok-1/references/spring-jpa-jackson.md": "99a25dce473c6956363488d3d1d1ec576e27fdf751f3a6ed2ec998e0fdd24c83",
+    ".claude/skills/lombok-forja/LICENSE": "50837752c9476fe6558e7fce2fed47a4a341ec4b1e1d573f3f1447510de53a20",
+    ".claude/skills/lombok-forja/NOTICE.md": "88cb205f0d5c9a0d5df28f3a9f88b124d2f5f91a44d28742a5b13d6380da27aa",
+    ".claude/skills/lombok-forja/SKILL.md": "e271b9ecb9c9813c4c730ba40c8f18a1f1663ef9d612480c2b9c5a6d12e41dc9",
+    ".claude/skills/lombok-forja/references/build-setup.md": "01e4536d9f789bf0b18af38680a11616038653d0814fe7bc3585d81d4f2ca963",
+    ".claude/skills/lombok-forja/references/builders.md": "1702f39e246890ea68e475e6519efc27fd1cd478fd4358df8cbc058e059051ab",
+    ".claude/skills/lombok-forja/references/constructors-and-nulls.md": "8185249a90a29fb1e5c1f43a9ad7b35742fcfed75697b04fb6aecc59af379ff0",
+    ".claude/skills/lombok-forja/references/data-classes.md": "cf11a6748bad326251d12f165ae2ff7d6d70e27d83d29b429bbe6e31247017d3",
+    ".claude/skills/lombok-forja/references/equality-and-tostring.md": "f71bfb1c3f42d1592752a4ba90fd3a1828647fb338119f1c1dc82354fe63af24",
+    ".claude/skills/lombok-forja/references/exceptions-resources-concurrency.md": "c24e935052c55a0d1f8762068c4744732167a1a874f444a9c608120eb08fcfa9",
+    ".claude/skills/lombok-forja/references/experimental-and-misc.md": "bb4e7d697a2349c442e4bb838c6b4526045dbfe8c1c6a47e30da990f8b2ed470",
+    ".claude/skills/lombok-forja/references/logging.md": "20cb5a7e94d2511d4fce37317079a8d140a8607cb2493588b797640e3e281dc5",
+    ".claude/skills/lombok-forja/references/lombok-config.md": "c860b93c0e68747e1c8d7ee69aa4a2b90fff9c59cd85f998ddb01356e4623b21",
+    ".claude/skills/lombok-forja/references/spring-jpa-jackson.md": "99a25dce473c6956363488d3d1d1ec576e27fdf751f3a6ed2ec998e0fdd24c83",
     ".claude/agents/especificador.md": "0ea0606dd4b974d3d0e976a0fee9955091822f10369648620ab694de5a9a073d",
     ".claude/agents/desarrollador.md": "a4bf93f8f78d5f4aa23490a40a463f75632ce55b242b8ccc27b1405c9d94e454",
     ".claude/agents/revisor-correccion.md": "8f39a974b4a4668bb27ea20d40e592ba13c33483f94aca3d6852d3cff3e0f507",
@@ -223,6 +233,7 @@
     ".claude/rules/camunda.md": "1e355bbd5d6ee4d1d83fc83970465061f10e719883bc50c5b66a4358f6718c23",
     ".mh/vendor/camunda/LICENSE": "86aec7f216d39a4629a66077d2f3acabface55e5be655da6045cccc201f3c140",
     ".mh/vendor/camunda/camunda-bpmn/SKILL.md": "8fa87a4259cd3e7616d274e57708e6bd6696cd64e95f08c820b18d4b4d6733cb",
+    ".mh/vendor/camunda/camunda-bpmn/portability.json": "dde72eaa24b126b500c8fc2eb3b75462dd1cc25ee31ee64d940ce82d2b671791",
     ".mh/vendor/camunda/camunda-bpmn/references/bpmn-lint.md": "555d9cc2380eb4ebfb6f409766a5768a783b01a4adccd981e5cc9670e2c09221",
     ".mh/vendor/camunda/camunda-bpmn/references/canonical-style.md": "95ae1b277e498e1c18dd6d9314d3351c96fab70ec2caa4d9c23d9744508f0f91",
     ".mh/vendor/camunda/camunda-bpmn/references/element-catalog.md": "53082cd6a7bbfb6565c215cd5c61592724f5913a3b36905a0098894256c6f239",
@@ -230,15 +241,19 @@
     ".mh/vendor/camunda/camunda-bpmn/references/runtime-compatibility.md": "4acf74a10a2097b4c8ac47ee6850281c0fc23e9d0d57db331cc57b6a8ce0e4bb",
     ".mh/vendor/camunda/camunda-bpmn/references/zeebe-extensions.md": "3a42beecc1e3bda406c85dc64478bb14ce902232cf9cc9259fa5aebcf1e0eba9",
     ".mh/vendor/camunda/camunda-development/SKILL.md": "396b9631652b48cab15603a4332600284c376cac159eef1c6763f4b80955fdb2",
+    ".mh/vendor/camunda/camunda-development/portability.json": "000a33ea82051ff046927dace590279c641bc253e980c0305b2c844ae798551d",
     ".mh/vendor/camunda/camunda-development/references/prerequisites.md": "e4bdf3f0bf0f6950eef73ce5ade346f680a9c729f7b7de939e1fd3baef16018c",
     ".mh/vendor/camunda/camunda-feel/SKILL.md": "15570a259f3b3e94e680257080a1cf206f357858a40e38feae8ca9787bf8f40f",
+    ".mh/vendor/camunda/camunda-feel/portability.json": "66134841236fa2192894c638e611b30ccc9f452c60323075cac5f04265845c26",
     ".mh/vendor/camunda/camunda-feel/references/common-patterns.md": "c0cfc29810e34ff49cd73a9203ba2127f48673475dca0ecf43408a8378d02fc0",
     ".mh/vendor/camunda/camunda-feel/references/function-reference.md": "cab3cf04722714ca622b06dbe2392f89da9a925c499e5eec7c83fa7ad8d280b7",
     ".mh/vendor/camunda/camunda-job-workers/SKILL.md": "576b59fbe6b3234efc032211ba72b20bab72122ab0340a5d5fa12359266aa87f",
+    ".mh/vendor/camunda/camunda-job-workers/portability.json": "046542d9bf50ef22ed29e25cc8797282715a2ce11eefe18098ab19d62ac186da",
     ".mh/vendor/camunda/camunda-job-workers/references/worker-sdk-java.md": "414b9b9706168b1250c59f15b9ee3e094e760cafdf3a3e56aa61b51c333b0cd8",
     ".mh/vendor/camunda/camunda-job-workers/references/worker-sdk-spring.md": "a78ee2c427c2197a2545f50d868b35cc47a3fffb40a52a90c28b1ac5c76b8c38",
     ".mh/vendor/camunda/camunda-job-workers/references/worker-sdk-typescript.md": "ce98ab5b59437c4272eb32a533e0caafebededff915679af3daac25c2e5b8885",
     ".mh/vendor/camunda/camunda-process-test/SKILL.md": "fe87af0a84c58f8d87bf6f52b31a04d786cc35cf27a185a1c23d6297da2f92e3",
+    ".mh/vendor/camunda/camunda-process-test/portability.json": "921180fed7abb22796170fd81a3d2af50076f21e481d1a99df2340738e9a806c",
     ".mh/vendor/camunda/camunda-process-test/references/authoring.md": "33b0e803a30fee4e838e4c3601db5a92ebe9231cba4cc8de7195ec9bcd0eb8c5",
     ".mh/vendor/camunda/camunda-process-test/references/ci.md": "fe4d3e45f90d4f29fb5f6ce967131f71fd1c2f93412cd448a53df931df6e1a89",
     ".mh/vendor/camunda/camunda-process-test/references/connectors-runtime.md": "4d58d1e103f539eaa99bb2b81ef0efb0c6dad89c099358b766feb4c2408970d4",
