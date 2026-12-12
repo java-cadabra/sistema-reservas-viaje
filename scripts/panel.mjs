@@ -357,8 +357,9 @@ function chuleta() {
     if (d) comandos.push(["scripts/" + f, corto(d, 90)]);
   }
   if (existsSync(join(dirS, "logs.sh"))) comandos.push(["scripts/logs.sh <servicio>", "logs de un microservicio (clientes, vuelos, hoteles, coches, pagos, reservas)"]);
-  const h = ['<details class="pp-chuleta" open><summary>🚀 Cómo arrancar</summary><div class="pp-tarjetas">'];
-  h.push('<div class="pp-tarjeta pp-c-verde pp-ancha"><div class="pp-tarjeta-titulo">⌨️ Comandos</div><div class="pp-tarjeta-pie">' + comandos.map(([c, d]) => '<div class="pp-item"><code>' + esc(c) + '</code><span class="pp-texto">' + esc(d) + "</span></div>").join("") + "</div></div>");
+  const h = ['<details class="pp-chuleta" open><summary>🚀 Cómo arrancar</summary>'];
+  h.push('<div class="pp-tarjeta pp-c-verde pp-chuleta-comandos"><div class="pp-tarjeta-titulo">⌨️ Comandos</div><div class="pp-tarjeta-pie">' + comandos.map(([c, d]) => '<div class="pp-item"><code>' + esc(c) + '</code><span class="pp-texto">' + esc(d) + "</span></div>").join("") + "</div></div>");
+  h.push('<div class="pp-dos-columnas">');
   if (urls.length) h.push('<div class="pp-tarjeta pp-c-morado"><div class="pp-tarjeta-titulo">🔗 Camunda</div><div class="pp-tarjeta-pie">' + urls.map(([n, u]) => '<div class="pp-item">' + n + ' <a class="external-link" href="' + u + '">' + esc(u.replace("http://", "")) + "</a></div>").join("") + "</div></div>");
   if (micro.length) h.push('<div class="pp-tarjeta pp-c-azul"><div class="pp-tarjeta-titulo">🧩 Microservicios</div><div class="pp-tarjeta-pie">' + micro.map((s) => '<div class="pp-item">' + chip(":" + s.puerto, "azul") + esc(s.nombre.replace("servicio-", "")) + ' <a class="external-link" href="http://localhost:' + s.puerto + '/swagger-ui.html">swagger</a> · <a class="external-link" href="http://localhost:' + s.puerto + '/actuator/health">salud</a></div>').join("") + "</div></div>");
   h.push("</div></details>");
