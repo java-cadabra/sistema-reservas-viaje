@@ -48,7 +48,7 @@ status: stable
 ## 6. Git
 - G1. Riesgo 2 → PR con aprobación humana.
 - G2. Código, commits, issues y PR en español; notas del brain en español.
-- G3. `develop` es la rama base: las ramas salen de `develop` y los PR van a `develop`; `main` solo recibe merges desde `develop`.
+- G3. `develop` es la rama base y la rama por defecto del repositorio: las ramas salen de `develop` y los PR van a `develop` (así «Closes #N» cierra la issue al fusionar); `main` es la rama estable y solo recibe merges desde `develop`.
 - G4. Ramas con el formato `<issue>-<tipo>-<descripcion>` (por ejemplo, `28-chore-migrar-camunda-87-a-89-imagen-unificada`).
 - G5. Commits con Conventional Commits y gitmoji obligatorio al principio (lo exige el hook `convencion-commit`).
 
@@ -64,3 +64,4 @@ status: stable
 | 2026-11-27 | Borrador inicial | — |
 | 2026-11-27 | Stack completado; Flyway solo en `prod`; C2–C4; P1 endurecida y P2–P5; G3–G5; ArchUnit pendiente de crear | Vicente |
 | 2026-11-28 | G5: gitmoji obligatorio, alineado con `git.convencion: conventional-gitmoji` (#70) | Vicente |
+| 2026-12-12 | G3: `develop` es la rama por defecto del repositorio (#83) | Vicente |
