@@ -1,11 +1,12 @@
 ---
-name: lombok-1
-description: Lombok 1.18.x (current 1.18.48) small print: what each annotation generates, since-versions, experimental status, lombok.config keys, Maven/Gradle setup (JDK 23+), builders, @Jacksonized, equals/hashCode, logging, Spring/JPA. Use it whenever Java code, a pom or a lombok.config uses Lombok.
+name: lombok-forja
+description: "Lombok 1.18.x (current 1.18.48) small print: what each annotation generates, since-versions, experimental status, lombok.config keys, Maven/Gradle setup (JDK 23+), builders, @Jacksonized, equals/hashCode, logging, Spring/JPA. Use it whenever Java code, a pom or a lombok.config uses Lombok."
 license: "MIT (skill text, see LICENSE); Lombok documentation excerpts are MIT, © The Project Lombok Authors — see NOTICE.md"
 paths: ["**/*.java", "**/pom.xml", "**/build.gradle", "**/build.gradle.kts", "**/lombok.config"]
 metadata:
-  lombok-version: "1.18.48"
-  line: "1"
+  framework-version: "1.18.48"
+  forja-revision: "1"
+  forja-version: "1.18.48-1"
 ---
 
 # Lombok 1.18
