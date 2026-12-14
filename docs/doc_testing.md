@@ -1,6 +1,8 @@
 # 🧪 Estrategia de Testing
 
-Guía completa de testing para el sistema.
+> ⚠️ **Esto es un plan: el proyecto todavía no tiene tests automáticos.** Los ejemplos son orientativos y habrá que adaptarlos, porque algunos usan clases o endpoints que no existen (por ejemplo, `/api/clientes`). Los primeros tests serán los de arquitectura: [#68](https://github.com/java-cadabra/sistema-reservas-viaje/issues/68).
+
+Cómo se quiere probar el sistema.
 
 ---
 
@@ -21,12 +23,12 @@ Guía completa de testing para el sistema.
 
 ### Objetivos de Cobertura
 
-| Tipo | Objetivo | Actual |
-|------|----------|--------|
-| Unitarios | > 80% | 85% |
-| Integración | > 70% | 75% |
-| E2E | > 50% | 60% |
-| **Total** | **> 80%** | **✅ 82%** |
+| Tipo | Objetivo |
+|------|----------|
+| Unitarios | > 80% |
+| Integración | > 70% |
+| E2E | > 50% |
+| **Total** | **> 80%** |
 
 ---
 
@@ -424,26 +426,23 @@ logging:
 
 ## 📊 Ejecutar Tests
 
+Cuando existan:
+
 ```bash
-# Todos los tests
-mvn test
+# Unitarios
+./mvnw test
 
-# Solo unitarios
-mvn test -Dtest=*Test
-
-# Solo integración
-mvn test -Dtest=*IntegrationTest
-
-# Con cobertura
-mvn test jacoco:report
-
-# Ver reporte
-open target/site/jacoco/index.html
+# Unitarios y de integración (*IT y *IntegrationTest)
+./mvnw verify
 ```
+
+Para medir la cobertura falta configurar JaCoCo en el `pom.xml`.
 
 ---
 
 ## ✅ CI/CD Testing
+
+Propuesta: el repositorio aún no tiene ningún workflow de GitHub Actions.
 
 ```yaml
 # .github/workflows/test.yml
@@ -458,7 +457,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-java@v3
         with:
-          java-version: '21'
+          java-version: '25'
       - name: Run Tests
         run: mvn clean verify
       - name: Upload Coverage

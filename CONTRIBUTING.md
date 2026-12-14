@@ -78,7 +78,7 @@ git clone https://github.com/tu-usuario/sistema-reservas-viaje.git
 cd sistema-reservas-viaje
 
 # Añade el repositorio original como remote
-git remote add upstream https://github.com/original-usuario/sistema-reservas-viaje.git
+git remote add upstream https://github.com/java-cadabra/sistema-reservas-viaje.git
 ```
 
 ### 2. Crea una Rama
@@ -115,38 +115,19 @@ servicio-<nombre>/
 
 ### 4. Escribe Tests
 
-```bash
-# Tests unitarios
-mvn test
-
-# Tests de integración
-mvn verify -P integration-tests
-
-# Tests de arquitectura
-mvn test -Dtest=ArchitectureTests
-```
-
-**Requerimientos de Testing:**
-- ✅ Cobertura mínima: 80%
-- ✅ Tests unitarios para lógica de dominio
-- ✅ Tests de integración para adaptadores
-- ✅ Tests de arquitectura para validar capas
+El proyecto todavía no tiene tests automáticos; los primeros serán los de arquitectura ([#68](https://github.com/java-cadabra/sistema-reservas-viaje/issues/68)). Si tu cambio toca lógica de dominio o un adaptador, añade los suyos. La [estrategia de testing](docs/doc_testing.md) dice qué se quiere probar en cada capa.
 
 ### 5. Ejecuta Verificaciones
 
 ```bash
-# Compila el proyecto
-mvn clean install
+# Compila el proyecto y ejecuta los tests que haya
+./mvnw verify
 
-# Verifica el estilo de código
-mvn checkstyle:check
-
-# Ejecuta todos los tests
-mvn verify
-
-# Levanta el sistema completo
-./scripts/start.sh
+# Compila y levanta el sistema completo
+./scripts/build-and-run.sh
 ```
+
+Prueba a mano los [casos de uso](docs/checklist_casos_uso.md) que toque tu cambio.
 
 ---
 
@@ -430,9 +411,8 @@ BREAKING CHANGE: El campo 'id' ahora es 'reservaId'"
 
 ### Proceso de Revisión
 
-1. **Revisión automática**: CI/CD ejecuta tests
-2. **Revisión de código**: Al menos 1 aprobación requerida
-3. **Merge**: Squash and merge (por defecto)
+1. **Revisión de código**: Al menos 1 aprobación requerida
+2. **Merge**: Squash and merge (por defecto)
 
 ### Checklist del Revisor
 
@@ -535,12 +515,12 @@ main      ← rama estable: solo recibe merges desde develop
 ## 📚 Recursos Adicionales
 
 ### Documentación
-- [README.md](README_2.md) - Visión general
+- [README.md](README.md) - Visión general
 - [ROADMAP.md](ROADMAP.md) - Plan de desarrollo
 - [docs/](docs/) - Documentación detallada
 
 ### Arquitectura
-- [Arquitectura Hexagonal](docs/02-arquitectura.md)
+- [Arquitectura Hexagonal](docs/doc_arquitectura.md)
 - [Domain-Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html)
 - [Patrón Saga](https://microservices.io/patterns/data/saga.html)
 
@@ -564,9 +544,7 @@ main      ← rama estable: solo recibe merges desde develop
 ## ❓ Preguntas
 
 Si tienes preguntas, puedes:
-- 💬 Abrir un issue de discusión
-- 📧 Enviar un email a: tu-email@example.com
-- 💼 Contactar en LinkedIn: [tu-perfil](https://linkedin.com/in/tu-perfil)
+- 💬 [Abrir un issue](https://github.com/java-cadabra/sistema-reservas-viaje/issues/new/choose)
 
 ---
 

@@ -379,7 +379,7 @@ kill -9 <PID>
 - 📊 [Procesos BPMN](docs/doc_procesos_bpmn.md)
 - 🛠️ [Microservicios](docs/doc_microservicios.md)
 - ⚙️ [Configuración](docs/doc_configuracion.md)
-- 🧪 [Estrategia de testing](docs/doc_testing.md) *(plan, sin implementar; sus cifras de cobertura no son reales)*
+- 🧪 [Estrategia de testing](docs/doc_testing.md) *(plan, sin implementar)*
 - 🐳 [Deployment](docs/doc_deployment.md)
 - 🚀 [Quick Start](docs/doc_quick_start.md)
 

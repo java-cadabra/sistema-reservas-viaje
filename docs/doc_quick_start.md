@@ -223,18 +223,14 @@ Esta API permite, entre otras cosas, iniciar instancias de procesos BPMN directa
 
 ---
 
-### Microservicios (pendiente de implementar)
+### Microservicios
 
-> ⚠️ Los controladores REST de los microservicios aún no existen, por lo que Swagger muestra "No operations defined in spec!" en todos ellos. Las URLs estarán disponibles una vez se implemente la capa REST.
+| Servicio | URL | Endpoints |
+|---------|-----|-----|
+| 🎯 Reservas | http://localhost:9090/swagger-ui.html | `POST /api/reservas/iniciar`: inicia una reserva |
+| 👥 Clientes | http://localhost:9080/swagger-ui.html | `/dev/clientes/…`: utilidades de desarrollo para desbloquear clientes |
 
-| Servicio | URL (disponible cuando se implemente la capa REST) |
-|---------|-----|
-| 🎯 Reservas | http://localhost:9090/swagger-ui.html |
-| 👥 Clientes | http://localhost:9080/swagger-ui.html |
-| ✈️ Vuelos | http://localhost:9081/swagger-ui.html |
-| 🏨 Hoteles | http://localhost:9082/swagger-ui.html |
-| 🚗 Coches | http://localhost:9083/swagger-ui.html |
-| 💳 Pagos | http://localhost:9084/swagger-ui.html |
+Vuelos, hoteles, coches y pagos no tienen API REST: trabajan solo como workers de Camunda.
 
 ---
 
