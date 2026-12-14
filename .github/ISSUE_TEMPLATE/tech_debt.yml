@@ -1,4 +1,4 @@
-name: Deuda Técnica
+name: 🧹 Deuda técnica
 description: Código incompleto, warnings, TODOs o mejoras de calidad sin impacto funcional inmediato
 title: "chore: "
 labels: ["tech-debt"]

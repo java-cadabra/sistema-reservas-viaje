@@ -1,4 +1,4 @@
-name: Bug Report
+name: 🐛 Error
 description: Reportar un comportamiento incorrecto o error en el sistema
 title: "fix: "
 labels: ["bug"]
