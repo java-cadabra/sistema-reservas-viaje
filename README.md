@@ -5,7 +5,7 @@
 [![Camunda](https://img.shields.io/badge/Camunda-8.9-blue?style=flat-square&logo=camunda)](https://camunda.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-> Sistema empresarial de reservas de viajes construido con **arquitectura de microservicios**, **Camunda Platform 8** como orquestador BPMN, **arquitectura hexagonal**, y **Domain-Driven Design (DDD)**.
+> Proyecto de aprendizaje y demostración: un sistema de reservas de viajes construido con **arquitectura de microservicios**, **Camunda Platform 8** como orquestador BPMN, **arquitectura hexagonal**, y **Domain-Driven Design (DDD)**.
 
 ---
 
@@ -33,9 +33,8 @@
 - ⚡ **Procesamiento Paralelo** — Reservas simultáneas de vuelo, hotel y coche
 - 🔁 **Patrón Saga** — Compensaciones automáticas en caso de error
 - 📊 **Observabilidad** — Health checks, métricas y logs estructurados
-- 🐳 **Containerización** — Docker y Docker Compose listos para producción
-- 📖 **OpenAPI** — Documentación automática de APIs REST *(pendiente: capa REST no implementada)*
-- 🧪 **Testing Completo** — Unitarios, integración y arquitectura
+- 🐳 **Containerización** — Docker y Docker Compose para levantarlo todo en local
+- 📖 **API REST** — Un endpoint en `servicio-reservas` para iniciar la reserva; el resto de servicios son workers de Camunda
 
 ---
 
@@ -268,25 +267,13 @@ El resto de la interacción se realiza a través de **Camunda Tasklist** (http:/
 
 ## 🧪 Testing
 
+> ⚠️ **El proyecto todavía no tiene tests automáticos.** Las dependencias (ArchUnit, Testcontainers) están en los `pom.xml`, pero falta escribirlos. Los primeros serán los de arquitectura: [#68](../../issues/68).
+
+Mientras tanto, los flujos se prueban a mano en Camunda, siguiendo los [casos de uso](docs/checklist_casos_uso.md). Para comprobar que todo compila:
+
 ```bash
-# Todos los tests de un módulo
-mvn test -pl servicio-clientes
-
-# Test específico
-mvn test -pl servicio-clientes -Dtest=ClienteServicioTest
-
-# Tests de arquitectura (ArchUnit)
-mvn test -pl servicio-clientes -Dtest=ArchitectureTest
-
-# Tests de integración
-mvn verify -pl servicio-clientes
+./mvnw test-compile
 ```
-
-**Niveles de testing:**
-- **Unitarios** — Dominio y aplicación con Mockito
-- **Integración** — `@SpringBootTest` + H2; Testcontainers para PostgreSQL
-- **Camunda** — `@ZeebeSpringTest` con Zeebe embebido
-- **Arquitectura** — ArchUnit validando que las capas hexagonales no se violen
 
 ---
 
@@ -392,7 +379,7 @@ kill -9 <PID>
 - 📊 [Procesos BPMN](docs/doc_procesos_bpmn.md)
 - 🛠️ [Microservicios](docs/doc_microservicios.md)
 - ⚙️ [Configuración](docs/doc_configuracion.md)
-- 🧪 [Testing](docs/doc_testing.md)
+- 🧪 [Estrategia de testing](docs/doc_testing.md) *(plan, sin implementar; sus cifras de cobertura no son reales)*
 - 🐳 [Deployment](docs/doc_deployment.md)
 - 🚀 [Quick Start](docs/doc_quick_start.md)
 
