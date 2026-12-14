@@ -51,6 +51,7 @@ public class DevAdminController {
                 .map(cliente -> {
                     String estadoAnterior = cliente.getEstado().name();
                     cliente.setEstado(ClienteEntidad.EstadoClienteEnum.ACTIVO);
+                    cliente.setReservaEnCurso(null);
                     clienteRepositorio.save(cliente);
                     log.warn("🔧 [DEV] Estado reseteado a ACTIVO para cliente {} (era: {})", id, estadoAnterior);
                     return ResponseEntity.ok(Map.of(

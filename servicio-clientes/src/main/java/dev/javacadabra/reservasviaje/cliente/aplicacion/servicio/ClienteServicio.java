@@ -13,6 +13,7 @@ import dev.javacadabra.reservasviaje.cliente.aplicacion.puerto.entrada.*;
 import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.ClienteNoEncontradoExcepcion;
 import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.DniDuplicadoExcepcion;
 import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.EmailDuplicadoExcepcion;
+import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.TransicionEstadoNoPermitidaExcepcion;
 import dev.javacadabra.reservasviaje.cliente.dominio.modelo.agregado.Cliente;
 import dev.javacadabra.reservasviaje.cliente.dominio.modelo.entidad.TarjetaCredito;
 import dev.javacadabra.reservasviaje.cliente.dominio.modelo.objetovalor.*;
@@ -351,7 +352,8 @@ public class ClienteServicio implements
 
         Cliente cliente = buscarClientePorIdOLanzarExcepcion(clienteId);
 
-        cliente.iniciarProcesoReserva(clienteId);
+        // Sin reservaId (uso genérico), igual que confirmarReserva y finalizarReserva
+        cliente.iniciarProcesoReserva(null);
 
         Cliente clienteActualizado = clienteRepositorio.save(cliente);
 
@@ -365,7 +367,7 @@ public class ClienteServicio implements
      *
      * <p><strong>NOTA:</strong> Este método es parte de la interfaz {@link GestionarEstadoClienteUseCase}
      * y no recibe un reservaId específico. Para casos de uso de Camunda donde se necesita
-     * el reservaId, usar {@link #confirmarReservaConId(String, String)}.
+     * el reservaId, usar {@link #aplicarEstadoDeReserva(String, EstadoCliente, String)}.
      *
      * @param clienteId ID del cliente (UUID)
      * @return cliente actualizado como DTO
@@ -394,7 +396,7 @@ public class ClienteServicio implements
      *
      * <p><strong>NOTA:</strong> Este método es parte de la interfaz {@link GestionarEstadoClienteUseCase}
      * y no recibe un reservaId específico. Para casos de uso de Camunda donde se necesita
-     * el reservaId, usar {@link #finalizarReservaConId(String, String)}.
+     * el reservaId, usar {@link #aplicarEstadoDeReserva(String, EstadoCliente, String)}.
      *
      * @param clienteId ID del cliente (UUID)
      * @return cliente actualizado como DTO
@@ -419,62 +421,24 @@ public class ClienteServicio implements
     }
 
     /**
-     * Obtiene el estado actual de un cliente.
-     *
-     * <p>Este método es utilizado por workers de Camunda para consultar
-     * el estado del cliente antes de realizar transiciones.
+     * Lleva al cliente al estado que pide una reserva. Es idempotente: repetir la petición no cambia nada.
      *
      * @param clienteId ID del cliente (UUID)
-     * @return estado actual del cliente como String
+     * @param destino estado que pide la reserva
+     * @param reservaId ID de la reserva que lo pide
+     * @return estado que tenía el cliente antes de la petición
      * @throws ClienteNoEncontradoExcepcion si el cliente no existe
-     */
-    public String obtenerEstadoCliente(String clienteId) {
-        log.debug("🔍 Obteniendo estado del cliente: {}", clienteId);
-
-        Cliente cliente = buscarClientePorIdOLanzarExcepcion(clienteId);
-
-        String estado = cliente.getEstado().name();
-
-        log.debug("📊 Estado del cliente {}: {}", clienteId, estado);
-
-        return estado;
-    }
-
-    /**
-     * Inicia el proceso de reserva para un cliente (con reservaId).
-     *
-     * <p>Este método es utilizado por el worker de Camunda para iniciar
-     * un proceso de reserva con un ID de reserva específico.
-     *
-     * @param clienteId ID del cliente (UUID)
-     * @param reservaId ID de la reserva
-     * @throws ClienteNoEncontradoExcepcion si el cliente no existe
-     * @throws IllegalStateException si el cliente no está en estado ACTIVO
+     * @throws TransicionEstadoNoPermitidaExcepcion si la reserva no puede llevar al cliente a ese estado
      */
     @Transactional
-    public void iniciarProcesoReservaConId(String clienteId, String reservaId) {
-        log.info("🚀 Iniciando proceso de reserva para cliente: {} - Reserva: {}", clienteId, reservaId);
-
+    public EstadoCliente aplicarEstadoDeReserva(String clienteId, EstadoCliente destino, String reservaId) {
         Cliente cliente = buscarClientePorIdOLanzarExcepcion(clienteId);
+        EstadoCliente estadoAnterior = cliente.getEstado();
 
-        cliente.iniciarProcesoReserva(reservaId);
-
+        cliente.aplicarEstadoDeReserva(destino, reservaId);
         clienteRepositorio.save(cliente);
 
-        log.info("✅ Proceso de reserva iniciado correctamente para cliente: {}", clienteId);
-    }
-
-    @Transactional
-    public void confirmarReservaConId(String clienteId, String reservaId) {
-        log.info("✅ Confirmando reserva para cliente: {} - Reserva: {}", clienteId, reservaId);
-
-        Cliente cliente = buscarClientePorIdOLanzarExcepcion(clienteId);
-
-        cliente.confirmarReserva(reservaId);
-
-        clienteRepositorio.save(cliente);
-
-        log.info("✅ Reserva confirmada correctamente para cliente: {}", clienteId);
+        return estadoAnterior;
     }
 
     @Override
@@ -491,50 +455,6 @@ public class ClienteServicio implements
         log.info("✅ Cliente desactivado: {}", clienteId);
 
         return clienteMapper.aDTO(clienteDesactivado);
-    }
-
-    /**
-     * Cancela el proceso de reserva en curso, devolviendo al cliente a ACTIVO.
-     * Usado en flujos de compensación cuando el pago falla.
-     *
-     * @param clienteId ID del cliente (UUID)
-     * @param reservaId ID de la reserva cancelada
-     * @throws ClienteNoEncontradoExcepcion si el cliente no existe
-     * @throws IllegalStateException si el cliente no está en EN_PROCESO_RESERVA
-     */
-    @Transactional
-    public void cancelarProcesoReservaConId(String clienteId, String reservaId) {
-        log.info("↩️ Cancelando proceso de reserva para cliente: {} - Reserva: {}", clienteId, reservaId);
-
-        Cliente cliente = buscarClientePorIdOLanzarExcepcion(clienteId);
-        cliente.cancelarProcesoReserva(reservaId);
-        clienteRepositorio.save(cliente);
-
-        log.info("✅ Proceso de reserva cancelado correctamente para cliente: {}", clienteId);
-    }
-
-    /**
-     * Finaliza el proceso de reserva, devolviendo al cliente a estado ACTIVO (con reservaId).
-     *
-     * <p>Este método es utilizado por el worker de Camunda para finalizar
-     * una reserva específica y retornar el cliente a estado ACTIVO.
-     *
-     * @param clienteId ID del cliente (UUID)
-     * @param reservaId ID de la reserva
-     * @throws ClienteNoEncontradoExcepcion si el cliente no existe
-     * @throws IllegalStateException si el cliente no está en RESERVA_CONFIRMADA
-     */
-    @Transactional
-    public void finalizarReservaConId(String clienteId, String reservaId) {
-        log.info("🏁 Finalizando reserva para cliente: {} - Reserva: {}", clienteId, reservaId);
-
-        Cliente cliente = buscarClientePorIdOLanzarExcepcion(clienteId);
-
-        cliente.finalizarReserva(reservaId);
-
-        clienteRepositorio.save(cliente);
-
-        log.info("✅ Reserva finalizada correctamente para cliente: {}", clienteId);
     }
 
     // ==================== MÉTODOS PRIVADOS DE UTILIDAD ====================

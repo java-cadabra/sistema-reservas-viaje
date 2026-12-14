@@ -4,15 +4,21 @@ import dev.javacadabra.reservasviaje.cliente.aplicacion.servicio.ClienteServicio
 import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.ClienteBloqueadoExcepcion;
 import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.ClienteInactivoExcepcion;
 import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.ClienteNoEncontradoExcepcion;
+import dev.javacadabra.reservasviaje.cliente.dominio.excepcion.TransicionEstadoNoPermitidaExcepcion;
 import dev.javacadabra.reservasviaje.cliente.dominio.modelo.objetovalor.EstadoCliente;
 import io.camunda.client.api.response.ActivatedJob;
 import io.camunda.client.annotation.JobWorker;
 import io.camunda.client.exception.BpmnError;
+import io.camunda.client.exception.JobError;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.dao.TransientDataAccessException;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.CannotCreateTransactionException;
 
+import java.time.Duration;
 import java.util.Map;
 
 /**
@@ -50,7 +56,10 @@ import java.util.Map;
  *   <li>ACTIVO → EN_PROCESO_RESERVA (iniciarProcesoReserva)</li>
  *   <li>EN_PROCESO_RESERVA → RESERVA_CONFIRMADA (confirmarReserva)</li>
  *   <li>RESERVA_CONFIRMADA → ACTIVO (finalizarReserva)</li>
+ *   <li>EN_PROCESO_RESERVA → ACTIVO (cancelarProcesoReserva, al compensar)</li>
  * </ul>
+ *
+ * <p>Los fallos técnicos no se convierten en errores BPMN: se reintentan y, si persisten, abren un incidente.
  *
  * @author javacadabra
  * @version 1.0.0
@@ -60,6 +69,8 @@ import java.util.Map;
 @Slf4j
 public class ActualizarEstadoClienteWorker {
 
+    private static final Duration ESPERA_REINTENTO = Duration.ofSeconds(10);
+
     private final ClienteServicio clienteServicio;
 
     /**
@@ -67,7 +78,7 @@ public class ActualizarEstadoClienteWorker {
      *
      * @param job job activado por Camunda
      * @return mapa con variables de salida
-     * @throws BpmnError si ocurre algún error durante la actualización
+     * @throws BpmnError si el resultado es un error de negocio
      */
     @JobWorker(type = "actualizar-estado-cliente", autoComplete = true)
     public Map<String, Object> actualizarEstado(ActivatedJob job) {
@@ -88,19 +99,15 @@ public class ActualizarEstadoClienteWorker {
             // 2. Validar que el estado sea válido
             validarEstado(nuevoEstado);
 
-            // 3. Obtener estado anterior del cliente
-            String estadoAnterior = clienteServicio.obtenerEstadoCliente(clienteId);
-
-            // 4. Validar transición de estado
-            validarTransicion(estadoAnterior, nuevoEstado);
-
-            // 5. Actualizar estado según el estado destino
-            actualizarSegunEstado(clienteId, nuevoEstado, reservaId);
+            // 3. Aplicar el estado (idempotente: Zeebe puede entregar el job más de una vez)
+            String estadoAnterior = clienteServicio
+                    .aplicarEstadoDeReserva(clienteId, EstadoCliente.valueOf(nuevoEstado), reservaId)
+                    .name();
 
             log.info("✅ Estado de cliente actualizado correctamente: {} - {} → {}",
                     clienteId, estadoAnterior, nuevoEstado);
 
-            // 6. Retornar variables de salida
+            // 4. Retornar variables de salida
             return Map.of(
                     "estadoActualizado", true,
                     "estadoAnterior", estadoAnterior,
@@ -139,21 +146,20 @@ public class ActualizarEstadoClienteWorker {
                     Map.of("estadoActualizado", false)
             );
 
-        } catch (IllegalStateException e) {
-            log.error("❌ Transición de estado inválida: {}", e.getMessage());
+        } catch (TransicionEstadoNoPermitidaExcepcion e) {
+            log.error("❌ {}", e.getMessage());
             throw BpmnError.bpmnError(
                     "ERROR_TRANSICION_INVALIDA",
-                    "Transición de estado no permitida: " + e.getMessage(),
+                    e.getMessage(),
                     Map.of("estadoActualizado", false)
             );
 
-        } catch (Exception e) {
-            log.error("❌ Error inesperado al actualizar estado de cliente: {}", e.getMessage(), e);
-            throw BpmnError.bpmnError(
-                    "ERROR_ACTUALIZAR_ESTADO",
-                    "Error inesperado al actualizar estado: " + e.getMessage(),
-                    Map.of("estadoActualizado", false)
-            );
+        } catch (TransientDataAccessException | DataAccessResourceFailureException
+                 | CannotCreateTransactionException e) {
+            // Fallo pasajero de la base de datos: reintentar con espera. Cualquier otro fallo se
+            // propaga: Zeebe reintenta el job y, al agotar los reintentos, abre un incidente.
+            log.warn("⚠️ Base de datos no disponible, se reintentará: {}", e.getMessage());
+            throw JobError.jobError("Base de datos no disponible: " + e.getMessage(), null, null, ESPERA_REINTENTO, e);
         }
     }
 
@@ -241,61 +247,6 @@ public class ActualizarEstadoClienteWorker {
                             estadoCliente,
                             String.join(", ", obtenerEstadosPermitidos()))
             );
-        }
-    }
-
-    /**
-     * Valida que la transición de estado sea permitida.
-     *
-     * <p>Transiciones permitidas:
-     * <ul>
-     *   <li>ACTIVO → EN_PROCESO_RESERVA</li>
-     *   <li>EN_PROCESO_RESERVA → RESERVA_CONFIRMADA</li>
-     *   <li>RESERVA_CONFIRMADA → ACTIVO</li>
-     * </ul>
-     *
-     * @param estadoActual estado actual del cliente
-     * @param nuevoEstado estado destino
-     * @throws IllegalStateException si la transición no es permitida
-     */
-    private void validarTransicion(String estadoActual, String nuevoEstado) {
-        boolean transicionValida = switch (estadoActual) {
-            case "ACTIVO" -> "EN_PROCESO_RESERVA".equals(nuevoEstado);
-            // EN_PROCESO_RESERVA → ACTIVO se permite en flujos de compensación (pago fallido)
-            case "EN_PROCESO_RESERVA" -> "RESERVA_CONFIRMADA".equals(nuevoEstado) || "ACTIVO".equals(nuevoEstado);
-            case "RESERVA_CONFIRMADA" -> "ACTIVO".equals(nuevoEstado);
-            default -> false;
-        };
-
-        if (!transicionValida) {
-            throw new IllegalStateException(
-                    String.format("Transición de estado no permitida: %s → %s. " +
-                                  "Consulte la documentación para ver las transiciones válidas.",
-                            estadoActual, nuevoEstado)
-            );
-        }
-    }
-
-    /**
-     * Actualiza el estado del cliente según el estado destino.
-     *
-     * @param clienteId ID del cliente (UUID String)
-     * @param nuevoEstado estado destino
-     * @param reservaId ID de la reserva
-     */
-    private void actualizarSegunEstado(String clienteId, String nuevoEstado, String reservaId) {
-        switch (nuevoEstado) {
-            case "EN_PROCESO_RESERVA" -> clienteServicio.iniciarProcesoReservaConId(clienteId, reservaId);
-            case "RESERVA_CONFIRMADA" -> clienteServicio.confirmarReservaConId(clienteId, reservaId);
-            case "ACTIVO" -> {
-                String estadoActual = clienteServicio.obtenerEstadoCliente(clienteId);
-                if ("EN_PROCESO_RESERVA".equals(estadoActual)) {
-                    clienteServicio.cancelarProcesoReservaConId(clienteId, reservaId);
-                } else {
-                    clienteServicio.finalizarReservaConId(clienteId, reservaId);
-                }
-            }
-            default -> throw new IllegalArgumentException("Estado no soportado: " + nuevoEstado);
         }
     }
 

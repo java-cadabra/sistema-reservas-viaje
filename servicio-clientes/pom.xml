@@ -318,6 +318,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <configuration>
+                    <!-- Las clases compiladas, no el JAR ejecutable: en él están bajo BOOT-INF y no se encuentran -->
+                    <classesDirectory>${project.build.outputDirectory}</classesDirectory>
                     <!-- Incluir tests de integración -->
                     <includes>
                         <include>**/*IT.java</include>

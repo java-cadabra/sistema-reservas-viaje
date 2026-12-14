@@ -101,6 +101,11 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
      */
     private String motivoBloqueo;
 
+    /**
+     * Reserva que ocupa al cliente, desde que la inicia hasta que vuelve a ACTIVO. Nula si no hay ninguna.
+     */
+    private String reservaEnCurso;
+
     // ============================================
     // FACTORY METHODS
     // ============================================
@@ -171,6 +176,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
      * @param fechaCreacion fecha de creación
      * @param fechaActualizacion fecha de última actualización
      * @param motivoBloqueo motivo del bloqueo (si aplica)
+     * @param reservaEnCurso reserva que ocupa al cliente (si hay alguna)
      * @return cliente reconstruido
      */
     public static Cliente reconstruir(
@@ -181,7 +187,8 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
             List<TarjetaCredito> tarjetas,
             LocalDateTime fechaCreacion,
             LocalDateTime fechaActualizacion,
-            String motivoBloqueo
+            String motivoBloqueo,
+            String reservaEnCurso
     ) {
         return Cliente.builder()
                 .clienteId(clienteId)
@@ -192,6 +199,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
                 .fechaCreacion(fechaCreacion)
                 .fechaActualizacion(fechaActualizacion)
                 .motivoBloqueo(motivoBloqueo)
+                .reservaEnCurso(reservaEnCurso)
                 .build();
     }
 
@@ -293,6 +301,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
         String motivoBloqueoOriginal = this.motivoBloqueo;
         this.estado = EstadoCliente.ACTIVO;
         this.motivoBloqueo = null;
+        this.reservaEnCurso = null;
         this.fechaActualizacion = LocalDateTime.now();
 
         // Publicar evento de dominio
@@ -305,6 +314,41 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
         ));
 
         log.info("✅ Cliente desbloqueado exitosamente: {} por {}", clienteId, administrador);
+    }
+
+    /**
+     * Lleva al cliente al estado que pide una reserva. Repetir la misma petición no cambia nada.
+     *
+     * <p>Si se pide ACTIVO y el cliente ya está con otra reserva, la que lo pide ha terminado
+     * antes: la reserva en curso no se toca.
+     *
+     * @param destino estado que pide la reserva
+     * @param reservaId ID de la reserva que lo pide
+     * @throws TransicionEstadoNoPermitidaExcepcion si la reserva no puede llevar al cliente a ese estado
+     */
+    public void aplicarEstadoDeReserva(EstadoCliente destino, String reservaId) {
+        boolean ocupado = estado == EstadoCliente.EN_PROCESO_RESERVA || estado == EstadoCliente.RESERVA_CONFIRMADA;
+        boolean deOtraReserva = ocupado && reservaEnCurso != null && !reservaEnCurso.equals(reservaId);
+        boolean yaAplicado = estado == destino
+                && (destino == EstadoCliente.ACTIVO || Objects.equals(reservaEnCurso, reservaId));
+
+        if (yaAplicado || (destino == EstadoCliente.ACTIVO && deOtraReserva)) {
+            log.info("🔁 Sin cambios para cliente: {} - Reserva: {} - Estado: {}", clienteId, reservaId, estado);
+            return;
+        }
+
+        if (destino == EstadoCliente.EN_PROCESO_RESERVA && estado == EstadoCliente.ACTIVO) {
+            iniciarProcesoReserva(reservaId);
+        } else if (destino == EstadoCliente.RESERVA_CONFIRMADA
+                && estado == EstadoCliente.EN_PROCESO_RESERVA && !deOtraReserva) {
+            confirmarReserva(reservaId);
+        } else if (destino == EstadoCliente.ACTIVO && estado == EstadoCliente.EN_PROCESO_RESERVA) {
+            cancelarProcesoReserva(reservaId);
+        } else if (destino == EstadoCliente.ACTIVO && estado == EstadoCliente.RESERVA_CONFIRMADA) {
+            finalizarReserva(reservaId);
+        } else {
+            throw new TransicionEstadoNoPermitidaExcepcion(estado, destino, reservaId);
+        }
     }
 
     /**
@@ -329,6 +373,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
 
         EstadoCliente estadoAnterior = this.estado;
         this.estado = EstadoCliente.EN_PROCESO_RESERVA;
+        this.reservaEnCurso = reservaId;
         this.fechaActualizacion = LocalDateTime.now();
 
         // Publicar evento de dominio
@@ -393,6 +438,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
 
         EstadoCliente estadoAnterior = this.estado;
         this.estado = EstadoCliente.ACTIVO;
+        this.reservaEnCurso = null;
         this.fechaActualizacion = LocalDateTime.now();
 
         log.info("↩️ Proceso de reserva cancelado para cliente: {} - {} → ACTIVO", clienteId, estadoAnterior);
@@ -416,6 +462,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
 
         EstadoCliente estadoAnterior = this.estado;
         this.estado = EstadoCliente.ACTIVO;
+        this.reservaEnCurso = null;
         this.fechaActualizacion = LocalDateTime.now();
 
         // Publicar evento de dominio

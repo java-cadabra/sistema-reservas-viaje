@@ -270,6 +270,7 @@ public class ClienteRepositorioAdaptador implements ClienteRepositorio {
         // Fechas y otros campos
         entidad.setFechaModificacion(cliente.getFechaActualizacion());
         entidad.setMotivoBloqueo(cliente.getMotivoBloqueo());
+        entidad.setReservaEnCurso(cliente.getReservaEnCurso());
     }
 
     /**
