@@ -267,13 +267,14 @@ El resto de la interacción se realiza a través de **Camunda Tasklist** (http:/
 
 ## 🧪 Testing
 
-> ⚠️ **El proyecto todavía no tiene tests automáticos.** Las dependencias (ArchUnit, Testcontainers) están en los `pom.xml`, pero falta escribirlos. Los primeros serán los de arquitectura: [#68](../../issues/68).
-
-Mientras tanto, los flujos se prueban a mano en Camunda, siguiendo los [casos de uso](docs/checklist_casos_uso.md). Para comprobar que todo compila:
+> ⚠️ **Casi todo el proyecto está todavía sin tests automáticos.** Los primeros cubren el worker de `servicio-clientes` que cambia el estado del cliente durante una reserva. Los siguientes serán los de arquitectura: [#68](../../issues/68).
 
 ```bash
-./mvnw test-compile
+# Unitarios y de integración (con H2, sin Camunda)
+./mvnw verify -pl servicio-clientes
 ```
+
+El resto de los flujos se prueba a mano en Camunda, siguiendo los [casos de uso](docs/checklist_casos_uso.md).
 
 ---
 
@@ -379,7 +380,7 @@ kill -9 <PID>
 - 📊 [Procesos BPMN](docs/doc_procesos_bpmn.md)
 - 🛠️ [Microservicios](docs/doc_microservicios.md)
 - ⚙️ [Configuración](docs/doc_configuracion.md)
-- 🧪 [Estrategia de testing](docs/doc_testing.md) *(plan, sin implementar)*
+- 🧪 [Estrategia de testing](docs/doc_testing.md) *(plan, casi sin implementar)*
 - 🐳 [Deployment](docs/doc_deployment.md)
 - 🚀 [Quick Start](docs/doc_quick_start.md)
 

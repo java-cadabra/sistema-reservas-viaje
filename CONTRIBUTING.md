@@ -115,7 +115,7 @@ servicio-<nombre>/
 
 ### 4. Escribe Tests
 
-El proyecto todavía no tiene tests automáticos; los primeros serán los de arquitectura ([#68](https://github.com/java-cadabra/sistema-reservas-viaje/issues/68)). Si tu cambio toca lógica de dominio o un adaptador, añade los suyos. La [estrategia de testing](docs/doc_testing.md) dice qué se quiere probar en cada capa.
+El proyecto tiene muy pocos tests automáticos: los primeros son los de `ActualizarEstadoClienteWorker`, en `servicio-clientes`, y sirven de ejemplo. Si tu cambio toca lógica de dominio o un adaptador, añade los suyos. La [estrategia de testing](docs/doc_testing.md) dice qué se quiere probar en cada capa.
 
 ### 5. Ejecuta Verificaciones
 

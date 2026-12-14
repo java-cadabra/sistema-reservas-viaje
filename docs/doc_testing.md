@@ -1,6 +1,6 @@
 # 🧪 Estrategia de Testing
 
-> ⚠️ **Esto es un plan: el proyecto todavía no tiene tests automáticos.** Los ejemplos son orientativos y habrá que adaptarlos, porque algunos usan clases o endpoints que no existen (por ejemplo, `/api/clientes`). Los primeros tests serán los de arquitectura: [#68](https://github.com/java-cadabra/sistema-reservas-viaje/issues/68).
+> ⚠️ **Esto es un plan: solo hay tests del worker `actualizar-estado-cliente`, en `servicio-clientes`.** Los ejemplos son orientativos y habrá que adaptarlos, porque algunos usan clases o endpoints que no existen (por ejemplo, `/api/clientes`). Los siguientes serán los de arquitectura: [#68](https://github.com/java-cadabra/sistema-reservas-viaje/issues/68).
 
 Cómo se quiere probar el sistema.
 
@@ -426,7 +426,7 @@ logging:
 
 ## 📊 Ejecutar Tests
 
-Cuando existan:
+De momento solo hay en `servicio-clientes`:
 
 ```bash
 # Unitarios
