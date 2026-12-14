@@ -156,6 +156,12 @@ public class ClienteEntidad {
     @Column(name = "motivo_bloqueo", length = 500)
     private String motivoBloqueo;
 
+    /**
+     * Reserva que ocupa al cliente (si hay alguna).
+     */
+    @Column(name = "reserva_en_curso", length = 100)
+    private String reservaEnCurso;
+
     // ==================== RELACIONES ====================
 
     /**

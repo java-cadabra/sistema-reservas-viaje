@@ -55,6 +55,7 @@ public interface ClienteEntidadMapper {
     @Mapping(target = "fechaCreacion", source = "fechaCreacion")
     @Mapping(target = "fechaModificacion", source = "fechaActualizacion")
     @Mapping(target = "motivoBloqueo", source = "motivoBloqueo")
+    @Mapping(target = "reservaEnCurso", source = "reservaEnCurso")
     ClienteEntidad aEntidad(Cliente cliente);
 
     /**
@@ -119,7 +120,8 @@ public interface ClienteEntidadMapper {
                 tarjetas,
                 entidad.getFechaCreacion(),
                 entidad.getFechaModificacion(),
-                entidad.getMotivoBloqueo()
+                entidad.getMotivoBloqueo(),
+                entidad.getReservaEnCurso()
         );
     }
 
