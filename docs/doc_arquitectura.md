@@ -855,26 +855,28 @@ public Map<String, Object> procesarPago(ActivatedJob job) {
 
 ---
 
-## 📊 Métricas de Arquitectura
+## 📊 Objetivos de Arquitectura
+
+Son objetivos: todavía no hay mediciones que los comprueben.
 
 ### Métricas de Calidad
 
-| Métrica | Objetivo | Actual |
-|---------|----------|--------|
-| Cobertura de Tests | > 80% | 85% |
-| Complejidad Ciclomática | < 10 | 7 |
-| Acoplamiento Aferente | Bajo | ✅ |
-| Acoplamiento Eferente | Bajo | ✅ |
-| Profundidad de Herencia | < 3 | 2 |
+| Métrica | Objetivo |
+|---------|----------|
+| Cobertura de Tests | > 80% |
+| Complejidad Ciclomática | < 10 |
+| Acoplamiento Aferente | Bajo |
+| Acoplamiento Eferente | Bajo |
+| Profundidad de Herencia | < 3 |
 
 ### Métricas de Performance
 
-| Métrica | Objetivo | Actual |
-|---------|----------|--------|
-| Latencia API (p95) | < 200ms | 150ms |
-| Throughput | > 100 req/s | 120 req/s |
-| Tiempo de Proceso | < 5 min | 3 min |
-| Disponibilidad | > 99.9% | 99.95% |
+| Métrica | Objetivo |
+|---------|----------|
+| Latencia API (p95) | < 200ms |
+| Throughput | > 100 req/s |
+| Tiempo de Proceso | < 5 min |
+| Disponibilidad | > 99.9% |
 
 ---
 
