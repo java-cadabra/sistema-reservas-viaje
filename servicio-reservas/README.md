@@ -71,7 +71,7 @@ Están en `infraestructura/adaptador/entrada/camunda/`. Los errores de negocio s
 
 | Tipo de job | Clase | Errores BPMN |
 |---|---|---|
-| `reservar-vuelo` | `ReservaVueloWorker` | `ERROR_VALIDACION_VUELO`, `ERROR_RESERVA_VUELO` |
+| `reservar-vuelo` | `ReservaVueloWorker` | `ERROR_VALIDACION_VUELO` (los fallos técnicos se reintentan) |
 | `reservar-hotel` | `ReservaHotelWorker` | `ERROR_VALIDACION_HOTEL`, `ERROR_RESERVA_HOTEL` |
 | `reservar-coche` | `ReservaCocheWorker` | `ERROR_VALIDACION_COCHE`, `ERROR_RESERVA_COCHE` |
 | `cancelar-vuelo` | `CancelarVueloWorker` | — |
@@ -121,7 +121,7 @@ Para el flujo completo hacen falta también `servicio-clientes` y `servicio-pago
 
 ## 🧪 Tests
 
-Este módulo todavía no tiene tests: `src/test/java` está vacío. Las dependencias (`spring-boot-starter-test`, JUnit 5, ArchUnit, Testcontainers) ya están en el `pom.xml`.
+De momento solo cubren `ReservaVueloWorker`: `ReservaVueloWorkerTest` (unitario) y `SolicitudVueloIT` (la conversión de las variables con el contexto de Spring). Se ejecutan con `./mvnw verify -pl servicio-reservas`.
 
 ## ⚠️ Particularidades
 

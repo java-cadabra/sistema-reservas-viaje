@@ -77,7 +77,7 @@ infraestructura/
 
 ### Zeebe Workers
 
-Workers are `@Component` classes under `infraestructura/adaptador/entrada/camunda/` annotated with `@JobWorker(type = "job-type-name")`. They receive variables via `ActivatedJob.getVariablesAsMap()` and return `Map<String, Object>` to set process variables. Business errors are thrown as `BpmnError.bpmnError("ERROR_CODE", message, ...)` with an `ERROR_*` code that must match the BPMN boundary event. The BPMN processes and the Saga live in `servicio-reservas` (see its CLAUDE.md).
+Workers are `@Component` classes under `infraestructura/adaptador/entrada/camunda/` annotated with `@JobWorker(type = "job-type-name")`. Preferred style (see `ReservaVueloWorker`): receive a record with only the needed variables via `@VariablesAsType` (dates as `String`: the Camunda client JSON mapper does not support `java.time` here) and return a record with only the new ones. Most workers still use `ActivatedJob.getVariablesAsMap()`, which fetches every variable, and return `Map<String, Object>`. Business errors are thrown as `BpmnError.bpmnError("ERROR_CODE", message, ...)` with an `ERROR_*` code that must match the BPMN boundary event. The BPMN processes and the Saga live in `servicio-reservas` (see its CLAUDE.md).
 
 ### Key Configuration
 
@@ -103,7 +103,7 @@ The compiler is configured with `lombok-mapstruct-binding` to ensure Lombok proc
 
 ### Testing
 
-Only `servicio-clientes` has tests so far (`ActualizarEstadoClienteWorkerTest` and `ActualizarEstadoClienteWorkerIT`); every other `src/test/java` is empty, although all modules declare `spring-boot-starter-test`, JUnit 5 and `archunit-junit5`. The intended stack: Mockito unit tests for domain and application, ArchUnit rules for the hexagonal boundaries, `@SpringBootTest` with H2 plus Testcontainers (PostgreSQL) for integration, and `@ZeebeSpringTest` for processes.
+Only `servicio-clientes` (`ActualizarEstadoClienteWorkerTest` and `ActualizarEstadoClienteWorkerIT`) and `servicio-reservas` (`ReservaVueloWorkerTest` and `SolicitudVueloIT`) have tests so far; every other `src/test/java` is empty, although all modules declare `spring-boot-starter-test`, JUnit 5 and `archunit-junit5`. The intended stack: Mockito unit tests for domain and application, ArchUnit rules for the hexagonal boundaries, `@SpringBootTest` with H2 plus Testcontainers (PostgreSQL) for integration, and `@ZeebeSpringTest` for processes.
 
 <!-- mh:inicio -->
 ## Meta-harness

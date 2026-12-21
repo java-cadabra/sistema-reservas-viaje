@@ -181,12 +181,6 @@ Esto provoca `ERROR_VALIDACION_VUELO` en el worker `reservar-vuelo`, que activa 
 
 ```
 🔗 Proceso: <PI> [proceso-principal] | Job: <jobKey>
-🚀 Iniciando worker de reserva de vuelo - Job Key: <jobKey>
-🔍 Variables recibidas: {..., pasajeros=[], numeroVuelo=IB1234, aerolinea=Iberia,
-    precioVuelo=150.0, clase=ECONOMICA, codigoAutorizacion=5AEDAE,
-    estadoCliente=EN_PROCESO_RESERVA, ...}
-   (el worker recibe TODO el scope del proceso principal: variables de cliente,
-    de validación de tarjeta, del formulario de vuelo y las del inicio de reserva)
 ❌ Error de validación en reserva de vuelo: La lista de pasajeros no puede estar vacía
 🛑 Iniciando worker de cancelación de vuelo (compensación) - Job Key: ...
 ⚠️ No se encontró ID de reserva de vuelo para cancelar. La reserva puede no haberse creado.
