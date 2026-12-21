@@ -267,7 +267,7 @@ El resto de la interacción se realiza a través de **Camunda Tasklist** (http:/
 
 ## 🧪 Testing
 
-> ⚠️ **Casi todo el proyecto está todavía sin tests automáticos.** Los primeros cubren el worker de `servicio-clientes` que cambia el estado del cliente durante una reserva. Los siguientes serán los de arquitectura: [#68](../../issues/68).
+> ⚠️ **Casi todo el proyecto está todavía sin tests automáticos.** Los primeros cubren el worker de `servicio-clientes` que cambia el estado del cliente durante una reserva y el de `servicio-reservas` que reserva el vuelo. Los siguientes serán los de arquitectura: [#68](../../issues/68).
 
 ```bash
 # Unitarios y de integración (con H2, sin Camunda)

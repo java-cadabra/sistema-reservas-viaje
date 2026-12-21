@@ -28,7 +28,7 @@ El subproceso de reserva (el incrustado en `proceso-principal` y el de `subproce
 
 | Tipo de job | Clase | Error BPMN |
 |---|---|---|
-| `reservar-vuelo` | `ReservaVueloWorker` | `ERROR_RESERVA_VUELO`, `ERROR_VALIDACION_VUELO` |
+| `reservar-vuelo` | `ReservaVueloWorker` | `ERROR_VALIDACION_VUELO` (los fallos técnicos se reintentan) |
 | `reservar-hotel` | `ReservaHotelWorker` | `ERROR_RESERVA_HOTEL`, `ERROR_VALIDACION_HOTEL` |
 | `reservar-coche` | `ReservaCocheWorker` | `ERROR_RESERVA_COCHE`, `ERROR_VALIDACION_COCHE` |
 | `cancelar-vuelo` / `cancelar-hotel` / `cancelar-coche` | `Cancelar*Worker` | — |

@@ -59,9 +59,10 @@ camunda:
     auth:
       username: ${CAMUNDA_USERNAME}
       password: ${CAMUNDA_PASSWORD}
+    execution-threads: 8
     worker:
-      threads: 8
-      max-jobs-active: 20
+      defaults:
+        max-jobs-active: 20
 
 # ============================================================================
 # LOGGING - MODO PRODUCCIÓN
