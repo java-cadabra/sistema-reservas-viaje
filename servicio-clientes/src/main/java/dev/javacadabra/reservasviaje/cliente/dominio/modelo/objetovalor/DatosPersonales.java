@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
 @ValueObject
 @Getter
 @EqualsAndHashCode
-@ToString(exclude = {"dni", "telefono"})
+@ToString(onlyExplicitlyIncluded = true)
 @Builder(toBuilder = true)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DatosPersonales implements Serializable {

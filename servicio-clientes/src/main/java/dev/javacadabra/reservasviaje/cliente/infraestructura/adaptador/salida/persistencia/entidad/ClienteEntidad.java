@@ -57,7 +57,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = {"tarjetas"})
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(of = "id")
 public class ClienteEntidad {
 
@@ -66,6 +66,7 @@ public class ClienteEntidad {
      */
     @Id
     @Column(name = "id", nullable = false, length = 36)
+    @ToString.Include
     private String id;
 
     // ==================== DATOS PERSONALES ====================
@@ -148,6 +149,7 @@ public class ClienteEntidad {
      */
     @Column(name = "estado", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
+    @ToString.Include
     private EstadoClienteEnum estado;
 
     /**

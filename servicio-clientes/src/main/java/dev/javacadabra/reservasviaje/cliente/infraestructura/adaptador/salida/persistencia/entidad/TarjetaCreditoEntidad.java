@@ -45,7 +45,7 @@ import java.time.YearMonth;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = {"cliente"})
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(of = "id")
 public class TarjetaCreditoEntidad {
 
@@ -54,6 +54,7 @@ public class TarjetaCreditoEntidad {
      */
     @Id
     @Column(name = "id", nullable = false, length = 36)
+    @ToString.Include
     private String id;
 
     /**
@@ -79,6 +80,7 @@ public class TarjetaCreditoEntidad {
      * sin necesidad de desencriptar el número completo.
      */
     @Column(name = "ultimos_digitos", nullable = false, length = 4)
+    @ToString.Include
     private String ultimosDigitos;
 
     /**
@@ -105,6 +107,7 @@ public class TarjetaCreditoEntidad {
      */
     @Column(name = "validada", nullable = false)
     @Builder.Default
+    @ToString.Include
     private Boolean validada = false;
 
     /**

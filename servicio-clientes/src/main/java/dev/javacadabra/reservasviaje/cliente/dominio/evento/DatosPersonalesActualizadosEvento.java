@@ -31,13 +31,14 @@ import java.util.Set;
  */
 @DomainEvent
 @Getter
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode
 public class DatosPersonalesActualizadosEvento {
 
     /**
      * Identificador único del cliente.
      */
+    @ToString.Include
     private final ClienteId clienteId;
 
     /**
@@ -54,16 +55,19 @@ public class DatosPersonalesActualizadosEvento {
      * Conjunto de campos que fueron modificados.
      * Ejemplos: "nombre", "apellidos", "email", "telefono"
      */
+    @ToString.Include
     private final Set<String> camposModificados;
 
     /**
      * Indica si el email fue modificado (requiere revalidación).
      */
+    @ToString.Include
     private final boolean emailModificado;
 
     /**
      * Fecha y hora en que se actualizaron los datos.
      */
+    @ToString.Include
     private final LocalDateTime fechaEvento;
 
     /**

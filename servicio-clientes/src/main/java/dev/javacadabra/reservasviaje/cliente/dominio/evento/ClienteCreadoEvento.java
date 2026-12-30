@@ -29,13 +29,14 @@ import java.time.LocalDateTime;
  */
 @DomainEvent
 @Getter
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode
 public class ClienteCreadoEvento {
 
     /**
      * Identificador único del cliente creado.
      */
+    @ToString.Include
     private final ClienteId clienteId;
 
     /**
@@ -56,16 +57,19 @@ public class ClienteCreadoEvento {
     /**
      * Estado inicial del cliente (normalmente PENDIENTE_VALIDACION).
      */
+    @ToString.Include
     private final EstadoCliente estado;
 
     /**
      * Cantidad de tarjetas registradas al momento de creación.
      */
+    @ToString.Include
     private final int cantidadTarjetas;
 
     /**
      * Fecha y hora en que ocurrió el evento.
      */
+    @ToString.Include
     private final LocalDateTime fechaEvento;
 
     /**
