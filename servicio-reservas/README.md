@@ -121,7 +121,7 @@ Para el flujo completo hacen falta también `servicio-clientes` y `servicio-pago
 
 ## 🧪 Tests
 
-De momento solo cubren `ReservaVueloWorker`: `ReservaVueloWorkerTest` (unitario) y `SolicitudVueloIT` (la conversión de las variables con el contexto de Spring). Se ejecutan con `./mvnw verify -pl servicio-reservas`.
+De momento cubren `ReservaVueloWorker`, con `ReservaVueloWorkerTest` (unitario) y `SolicitudVueloIT` (la conversión de las variables con el contexto de Spring), y dos objetos de valor del dominio, con `PrecioReservaTest` y `EstadoReservaTest`. Se ejecutan con `./mvnw verify -pl servicio-reservas`.
 
 ## ⚠️ Particularidades
 

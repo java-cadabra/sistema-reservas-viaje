@@ -1,5 +1,6 @@
 package dev.javacadabra.reservasviaje.reserva.dominio.modelo.objetovalor;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import org.jmolecules.ddd.annotation.ValueObject;
 
@@ -14,6 +15,7 @@ import java.util.Currency;
  */
 @ValueObject
 @Getter
+@EqualsAndHashCode
 public class PrecioReserva implements Serializable, Comparable<PrecioReserva> {
 
     private static final Currency MONEDA_POR_DEFECTO = Currency.getInstance("EUR");
@@ -148,7 +150,7 @@ public class PrecioReserva implements Serializable, Comparable<PrecioReserva> {
         }
 
         BigDecimal factorDescuento = BigDecimal.ONE
-                .subtract(porcentaje.divide(BigDecimal.valueOf(100), ESCALA_DECIMAL, RoundingMode.HALF_UP));
+                .subtract(porcentaje.movePointLeft(2));
 
         return new PrecioReserva(this.monto.multiply(factorDescuento), this.moneda);
     }
