@@ -113,6 +113,14 @@ public record CrearClienteDTO(
         CrearTarjetaDTO tarjeta
 
 ) implements Serializable {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "CrearClienteDTO[datos ocultos]";
+    }
+
 
     /**
      * Obtiene el nombre completo del cliente.

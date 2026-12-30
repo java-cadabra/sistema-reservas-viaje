@@ -59,7 +59,7 @@ public class CancelarHotelWorker {
 
         log.info("🛑 Iniciando worker de cancelación de hotel (compensación) - Job Key: {}",
                 job.getKey());
-        log.debug("🔍 Variables recibidas: {}", variables);
+        log.debug("🔍 Variables recibidas: {}", variables.keySet());
 
         try {
             // 1. Obtener ID de reserva

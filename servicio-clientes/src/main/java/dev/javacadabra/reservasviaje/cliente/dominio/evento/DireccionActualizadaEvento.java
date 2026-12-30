@@ -30,13 +30,14 @@ import java.time.LocalDateTime;
  */
 @DomainEvent
 @Getter
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode
 public class DireccionActualizadaEvento {
 
     /**
      * Identificador único del cliente.
      */
+    @ToString.Include
     private final ClienteId clienteId;
 
     /**
@@ -62,6 +63,7 @@ public class DireccionActualizadaEvento {
     /**
      * Fecha y hora en que se actualizó la dirección.
      */
+    @ToString.Include
     private final LocalDateTime fechaEvento;
 
     /**

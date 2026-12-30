@@ -103,7 +103,7 @@ public class ValidarTarjetaCreditoWorker {
         log.info("🚀 Iniciando worker validar-tarjeta-credito - Job Key: {}", job.getKey());
 
         Map<String, Object> variables = job.getVariablesAsMap();
-        log.debug("🔍 Variables recibidas: {}", variables);
+        log.debug("🔍 Variables recibidas: {}", variables.keySet());
 
         try {
             // 1. Extraer variables de entrada

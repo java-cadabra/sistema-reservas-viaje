@@ -178,10 +178,7 @@ public record Direccion(
     @Override
     public String toString() {
         return "Direccion{" +
-               "calle='" + calle + '\'' +
-               ", ciudad='" + ciudad + '\'' +
-               ", codigoPostal='" + codigoPostal + '\'' +
-               ", provincia='" + provincia + '\'' +
+               "ciudad='" + ciudad + '\'' +
                ", pais='" + pais + '\'' +
                '}';
     }

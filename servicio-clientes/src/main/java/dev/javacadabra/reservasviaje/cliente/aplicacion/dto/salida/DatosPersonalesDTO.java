@@ -44,4 +44,11 @@ public record DatosPersonalesDTO(
         @Schema(description = "Edad actual del cliente", example = "33")
         int edad
 ) {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "DatosPersonalesDTO[datos ocultos]";
+    }
 }

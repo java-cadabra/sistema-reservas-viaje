@@ -28,7 +28,7 @@ public class PagoWorker {
         String clienteId = (String) job.getVariablesAsMap().get("clienteId");
 
         Map<String, Object> variables = job.getVariablesAsMap();
-        log.debug("🔍 Variables recibidas en procesar-pago: {}", variables);
+        log.debug("🔍 Variables recibidas en procesar-pago: {}", variables.keySet());
 
         Number rawVuelo = (Number) variables.get("precioVueloFinal");
         Number rawHotel = (Number) variables.get("precioHotelFinal");

@@ -145,7 +145,7 @@ public class DatosPersonales implements Serializable {
                 throw new IllegalArgumentException("El email no puede estar vacío");
             }
             if (!EMAIL_PATTERN.matcher(email).matches()) {
-                throw new IllegalArgumentException("El email no tiene un formato válido: " + email);
+                throw new IllegalArgumentException("El email no tiene un formato válido");
             }
             if (email.length() > 255) {
                 throw new IllegalArgumentException("El email no puede exceder 255 caracteres");
@@ -156,7 +156,7 @@ public class DatosPersonales implements Serializable {
             // El teléfono es opcional
             if (StringUtils.isNotBlank(telefono)) {
                 if (!TELEFONO_PATTERN.matcher(telefono).matches()) {
-                    throw new IllegalArgumentException("El teléfono no tiene un formato válido: " + telefono);
+                    throw new IllegalArgumentException("El teléfono no tiene un formato válido");
                 }
             }
         }

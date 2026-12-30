@@ -34,5 +34,13 @@ public record ReservaVueloRespuestaDTO(
             String apellidos,
             String numeroDocumento,
             String tipoDocumento
-    ) {}
+    ) {
+        /**
+         * Sin datos personales, para que no acaben en los logs.
+         */
+        @Override
+        public String toString() {
+            return "PasajeroRespuestaDTO[id=" + id + "]";
+        }
+    }
 }

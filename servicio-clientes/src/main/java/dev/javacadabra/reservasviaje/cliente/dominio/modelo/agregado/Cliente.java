@@ -130,7 +130,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
             Direccion direccion,
             TarjetaCredito tarjetaInicial
     ) {
-        log.debug("🔍 Creando nuevo cliente con email: {}", datosPersonales.getEmail());
+        log.debug("🔍 Creando nuevo cliente");
 
         validarParametrosCreacion(datosPersonales, direccion, tarjetaInicial);
 

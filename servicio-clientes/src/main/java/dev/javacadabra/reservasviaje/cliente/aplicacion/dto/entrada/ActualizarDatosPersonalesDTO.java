@@ -43,4 +43,11 @@ public record ActualizarDatosPersonalesDTO(
         @Schema(description = "Teléfono del cliente", example = "+34612345678")
         String telefono
 ) {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "ActualizarDatosPersonalesDTO[datos ocultos]";
+    }
 }

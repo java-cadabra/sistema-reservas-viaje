@@ -80,7 +80,7 @@ public class CrearClienteWorker {
         log.info("🚀 Procesando job crear-cliente: {}", job.getKey());
 
         Map<String, Object> variables = job.getVariablesAsMap();
-        log.debug("📥 Variables recibidas: {}", variables);
+        log.debug("📥 Variables recibidas: {}", variables.keySet());
 
         try {
             // Validar variables obligatorias
@@ -90,7 +90,7 @@ public class CrearClienteWorker {
             CrearClienteDTO dto = construirCrearClienteDTO(variables);
 
             // Ejecutar caso de uso
-            log.info("📝 Creando cliente con email: {}", dto.email());
+            log.info("📝 Creando cliente");
             ClienteDTO clienteCreado = crearClienteUseCase.crear(dto);
 
             // Preparar variables de salida
@@ -101,14 +101,12 @@ public class CrearClienteWorker {
             resultado.put("estadoCliente", clienteCreado.estado());
             resultado.put("cantidadTarjetas", clienteCreado.cantidadTarjetas());
 
-            log.info("✅ Cliente creado exitosamente: {} - {}",
-                    clienteCreado.clienteId(),
-                    clienteCreado.datosPersonales().nombreCompleto());
+            log.info("✅ Cliente creado exitosamente: {}", clienteCreado.clienteId());
 
             return resultado;
 
         } catch (EmailDuplicadoExcepcion e) {
-            log.error("❌ Error: Email duplicado - {}", e.getMessage());
+            log.error("❌ Error: Email duplicado");
             throw BpmnError.bpmnError(
                     "ERROR_EMAIL_DUPLICADO",
                     "El email ya existe en el sistema: " + e.getMessage(),

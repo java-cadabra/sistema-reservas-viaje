@@ -53,6 +53,14 @@ public record CrearTarjetaDTO(
         String cvv
 
 ) implements Serializable {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "CrearTarjetaDTO[datos ocultos]";
+    }
+
 
     /**
      * Obtiene el mes de expiración (MM).

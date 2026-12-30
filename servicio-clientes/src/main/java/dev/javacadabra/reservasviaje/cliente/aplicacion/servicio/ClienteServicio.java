@@ -70,7 +70,7 @@ public class ClienteServicio implements
     @Override
     @Transactional
     public ClienteDTO crear(CrearClienteDTO dto) {
-        log.info("🚀 Iniciando creación de cliente con email: {}", dto.obtenerEmailNormalizado());
+        log.info("🚀 Iniciando creación de cliente");
 
         // Validar unicidad de email
         validarEmailUnico(dto.obtenerEmailNormalizado(), null);
@@ -168,7 +168,7 @@ public class ClienteServicio implements
 
     @Override
     public ClienteDTO buscarPorEmail(String email) {
-        log.debug("🔍 Buscando cliente por email: {}", email);
+        log.debug("🔍 Buscando cliente por email");
 
         String emailNormalizado = email.trim().toLowerCase();
         Cliente cliente = clienteRepositorio.findByEmail(emailNormalizado)
