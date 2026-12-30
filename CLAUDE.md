@@ -103,7 +103,7 @@ The compiler is configured with `lombok-mapstruct-binding` to ensure Lombok proc
 
 ### Testing
 
-Only `servicio-clientes` (`ActualizarEstadoClienteWorkerTest` and `ActualizarEstadoClienteWorkerIT`) and `servicio-reservas` (`ReservaVueloWorkerTest` and `SolicitudVueloIT`) have tests so far; every other `src/test/java` is empty, although all modules declare `spring-boot-starter-test`, JUnit 5 and `archunit-junit5`. The intended stack: Mockito unit tests for domain and application, ArchUnit rules for the hexagonal boundaries, `@SpringBootTest` with H2 plus Testcontainers (PostgreSQL) for integration, and `@ZeebeSpringTest` for processes.
+Only `servicio-clientes` (`ActualizarEstadoClienteWorkerTest` and `ActualizarEstadoClienteWorkerIT`) and `servicio-reservas` (`ReservaVueloWorkerTest`, `PrecioReservaTest`, `EstadoReservaTest` and `SolicitudVueloIT`) have tests so far; every other `src/test/java` is empty, although all modules declare `spring-boot-starter-test`, JUnit 5 and `archunit-junit5`. The intended stack: Mockito unit tests for domain and application, ArchUnit rules for the hexagonal boundaries, `@SpringBootTest` with H2 plus Testcontainers (PostgreSQL) for integration, and `@ZeebeSpringTest` for processes.
 
 <!-- mh:inicio -->
 ## Meta-harness
