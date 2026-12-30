@@ -30,4 +30,11 @@ public record DireccionDTO(
         String direccionCompleta,
         String direccionResumida
 ) implements Serializable {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "DireccionDTO[ciudad=" + ciudad + ", pais=" + pais + "]";
+    }
 }

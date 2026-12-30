@@ -47,4 +47,11 @@ public record ClienteResumenDTO(
         boolean puedeRealizarPagos,
         LocalDateTime fechaCreacion
 ) implements Serializable {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "ClienteResumenDTO[clienteId=" + clienteId + ", estado=" + estado + "]";
+    }
 }

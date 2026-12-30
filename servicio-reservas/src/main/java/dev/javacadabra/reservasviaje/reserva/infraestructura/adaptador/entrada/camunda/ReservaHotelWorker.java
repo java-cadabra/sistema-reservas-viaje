@@ -70,7 +70,7 @@ public class ReservaHotelWorker {
         Map<String, Object> variables = job.getVariablesAsMap();
 
         log.info("🚀 Iniciando worker de reserva de hotel - Job Key: {}", job.getKey());
-        log.debug("🔍 Variables recibidas: {}", variables);
+        log.debug("🔍 Variables recibidas: {}", variables.keySet());
 
         try {
             // 1. Validar variables requeridas

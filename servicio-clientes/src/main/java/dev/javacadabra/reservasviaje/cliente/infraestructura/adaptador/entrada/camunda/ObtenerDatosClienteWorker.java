@@ -84,7 +84,7 @@ public class ObtenerDatosClienteWorker {
         log.info("🚀 Iniciando worker obtener-datos-cliente - Job Key: {}", job.getKey());
 
         Map<String, Object> variables = job.getVariablesAsMap();
-        log.debug("🔍 Variables recibidas: {}", variables);
+        log.debug("🔍 Variables recibidas: {}", variables.keySet());
 
         try {
             // 1. Validar y extraer clienteId
@@ -96,10 +96,7 @@ public class ObtenerDatosClienteWorker {
             try {
                 ClienteDTO cliente = consultarClienteUseCase.buscarPorId(clienteId);
 
-                log.info("✅ Cliente encontrado: {} - Estado: {} - Email: {}",
-                        clienteId,
-                        cliente.estado(),
-                        cliente.datosPersonales().email());
+                log.info("✅ Cliente encontrado: {} - Estado: {}", clienteId, cliente.estado());
 
                 // 3. Preparar variables de salida con datos del cliente
                 Map<String, Object> output = construirOutputConCliente(cliente);

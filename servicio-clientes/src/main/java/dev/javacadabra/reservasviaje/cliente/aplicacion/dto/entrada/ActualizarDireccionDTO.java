@@ -63,6 +63,14 @@ public record ActualizarDireccionDTO(
         String pais
 
 ) implements Serializable {
+    /**
+     * Sin datos personales, para que no acaben en los logs.
+     */
+    @Override
+    public String toString() {
+        return "ActualizarDireccionDTO[ciudad=" + ciudad + ", pais=" + pais + "]";
+    }
+
 
     /**
      * Normaliza el código postal eliminando espacios y guiones.

@@ -48,7 +48,7 @@ import java.util.Objects;
  */
 @AggregateRoot
 @Getter
-@ToString(exclude = {"tarjetas"})
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(of = "clienteId", callSuper = false)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -62,6 +62,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
     /**
      * Identificador único del cliente.
      */
+    @ToString.Include
     private ClienteId clienteId;
 
     /**
@@ -77,6 +78,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
     /**
      * Estado actual del cliente en el sistema.
      */
+    @ToString.Include
     private EstadoCliente estado;
 
     /**
@@ -128,7 +130,7 @@ public class Cliente extends AbstractAggregateRoot<Cliente> {
             Direccion direccion,
             TarjetaCredito tarjetaInicial
     ) {
-        log.debug("🔍 Creando nuevo cliente con email: {}", datosPersonales.getEmail());
+        log.debug("🔍 Creando nuevo cliente");
 
         validarParametrosCreacion(datosPersonales, direccion, tarjetaInicial);
 

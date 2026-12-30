@@ -22,6 +22,14 @@ record SolicitudVuelo(
 
     record Pasajero(String nombre, String apellidos, String numeroDocumento,
                     String tipoDocumento, String fechaNacimiento, String nacionalidad) {
+        /**
+         * Sin datos personales, para que no acaben en los logs.
+         */
+        @Override
+        public String toString() {
+            return "Pasajero[datos ocultos]";
+        }
+
 
         private PasajeroDTO aDto() {
             return new PasajeroDTO(nombre, apellidos, numeroDocumento, tipoDocumento,

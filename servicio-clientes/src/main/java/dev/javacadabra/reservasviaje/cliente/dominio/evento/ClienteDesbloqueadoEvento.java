@@ -30,13 +30,14 @@ import java.time.LocalDateTime;
  */
 @DomainEvent
 @Getter
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode
 public class ClienteDesbloqueadoEvento {
 
     /**
      * Identificador único del cliente desbloqueado.
      */
+    @ToString.Include
     private final ClienteId clienteId;
 
     /**
@@ -62,6 +63,7 @@ public class ClienteDesbloqueadoEvento {
     /**
      * Fecha y hora en que ocurrió el desbloqueo.
      */
+    @ToString.Include
     private final LocalDateTime fechaEvento;
 
     /**

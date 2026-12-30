@@ -138,7 +138,7 @@ public class ClienteRepositorioAdaptador implements ClienteRepositorio {
 
     @Override
     public Optional<Cliente> findByEmail(String email) {
-        log.debug("🔍 Buscando cliente por email: {}", email);
+        log.debug("🔍 Buscando cliente por email");
 
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("El email no puede ser nulo o vacío");
@@ -146,7 +146,7 @@ public class ClienteRepositorioAdaptador implements ClienteRepositorio {
 
         return repositorioSpringData.findByEmailIgnoreCase(email)
                 .map(entidad -> {
-                    log.debug("✅ Cliente encontrado por email: {}", email);
+                    log.debug("✅ Cliente encontrado por email");
                     // ✅ Pasar tarjetaMapper como segundo parámetro
                     return clienteMapper.aDominio(entidad, tarjetaMapper);
                 });
@@ -170,7 +170,7 @@ public class ClienteRepositorioAdaptador implements ClienteRepositorio {
 
     @Override
     public boolean existsByEmail(String email) {
-        log.debug("🔍 Verificando existencia de email: {}", email);
+        log.debug("🔍 Verificando existencia de email");
 
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("El email no puede ser nulo o vacío");

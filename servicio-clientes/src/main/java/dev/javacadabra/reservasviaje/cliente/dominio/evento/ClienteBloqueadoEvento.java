@@ -32,13 +32,14 @@ import java.time.LocalDateTime;
  */
 @DomainEvent
 @Getter
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode
 public class ClienteBloqueadoEvento {
 
     /**
      * Identificador único del cliente bloqueado.
      */
+    @ToString.Include
     private final ClienteId clienteId;
 
     /**
@@ -54,11 +55,13 @@ public class ClienteBloqueadoEvento {
     /**
      * Indica si el bloqueo requiere revisión manual.
      */
+    @ToString.Include
     private final boolean requiereRevisionManual;
 
     /**
      * Fecha y hora en que ocurrió el bloqueo.
      */
+    @ToString.Include
     private final LocalDateTime fechaEvento;
 
     /**

@@ -28,13 +28,14 @@ import java.time.LocalDateTime;
  */
 @DomainEvent
 @Getter
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode
 public class ClienteActivadoEvento {
 
     /**
      * Identificador único del cliente activado.
      */
+    @ToString.Include
     private final ClienteId clienteId;
 
     /**
@@ -50,6 +51,7 @@ public class ClienteActivadoEvento {
     /**
      * Fecha y hora en que ocurrió la activación.
      */
+    @ToString.Include
     private final LocalDateTime fechaEvento;
 
     /**

@@ -78,5 +78,13 @@ public record ReservarVueloDTO(
             LocalDate fechaNacimiento,
 
             String nacionalidad
-    ) {}
+    ) {
+        /**
+         * Sin datos personales, para que no acaben en los logs.
+         */
+        @Override
+        public String toString() {
+            return "PasajeroDTO[datos ocultos]";
+        }
+    }
 }

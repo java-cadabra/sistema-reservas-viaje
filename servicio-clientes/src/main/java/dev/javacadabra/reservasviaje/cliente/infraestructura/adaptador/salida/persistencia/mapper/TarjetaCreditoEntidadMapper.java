@@ -147,7 +147,7 @@ public interface TarjetaCreditoEntidadMapper {
         if (!numeroEncriptado.matches("^[A-Za-z0-9+/=]+$")) {
             throw new IllegalArgumentException(
                     "El número encriptado contiene caracteres inválidos. " +
-                    "Se esperaba Base64, se recibió: '" + numeroEncriptado + "'. " +
+                    "Se esperaba Base64. " +
                     "Esto indica que el mapper guardó incorrectamente los datos en la BD."
             );
         }
@@ -157,7 +157,6 @@ public interface TarjetaCreditoEntidadMapper {
         } catch (Exception e) {
             throw new IllegalArgumentException(
                     "Error al reconstruir número de tarjeta desde BD. " +
-                    "Valor recibido: '" + numeroEncriptado + "'. " +
                     "Error: " + e.getMessage(),
                     e
             );
